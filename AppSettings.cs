@@ -10,4 +10,5 @@ internal static class AppSettings
     public const string ApiKeyHeaderName = "apikey";
     public static readonly string ApiKey =
         Environment.GetEnvironmentVariable("CHECADORSTIL_APIKEY") ?? string.Empty;
+
 }
