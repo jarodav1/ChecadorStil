@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="Exists('Lib\DigitalPersona\DPUruNet.dll')">
+    <DefineConstants>$(DefineConstants);USE_DIGITALPERSONA</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('Lib\DigitalPersona\DPUruNet.dll')">
+    <Reference Include="DPUruNet">
+      <HintPath>Lib\DigitalPersona\DPUruNet.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Update="Lib\DigitalPersona\*.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(Filename)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+
+</Project>
